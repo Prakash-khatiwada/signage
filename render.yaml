@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bnh-digital-signage
+    runtime: docker
+    plan: free
+    healthCheckPath: /tv.php?poll=1&tv=HealthCheck
+    envVars:
+      - key: SIGNAGE_USER
+        value: admin
+      - key: SIGNAGE_PASS
+        sync: false
+      - key: SIGNAGE_DATA_DIR
+        value: /var/www/html/data
